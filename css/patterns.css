@@ -1,0 +1,10 @@
+/* Manifest — key/value record box (season manifest, intake rail). */
+.manifest{border:1px solid var(--border-default);background:var(--bg-raise);border-radius:var(--radius-md)}
+.manifest-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border-default);background:var(--bg-secondary);font:500 11px/1 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary)}
+.manifest-head code{font:400 10px/1 var(--font-mono);color:var(--text-quaternary);text-transform:lowercase}
+.manifest .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px}
+.manifest .row + .row{border-top:1px solid var(--border-secondary)}
+.manifest dt{font:500 10px/1 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary)}
+.manifest dd{font:400 12px/1.4 var(--font-mono);color:var(--text-default);font-variant-numeric:tabular-nums;text-align:right}
+.manifest-cta{padding:12px;border-top:1px solid var(--border-default)}
+.manifest-note{margin-top:9px;font:400 10px/1.6 var(--font-mono);color:var(--text-tertiary)}

@@ -1,0 +1,10 @@
+/* World Divided layout utilities. */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack-sm{display:flex;flex-direction:column;gap:8px}
+.cluster{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* Full-height app shell (map / event app). Pages don't use these. */
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.main{display:flex;flex:1;min-height:0;overflow:hidden;position:relative;background:var(--bg-default)}
+.app-shell{display:contents}

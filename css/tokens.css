@@ -1,0 +1,37 @@
+/* World Divided design tokens — warm graphite neutral, olive accent, amber notice, red destructive.
+   Components use ONLY semantic tokens; no hardcoded colors. */
+:root{
+  color-scheme:dark;
+  /* raw scale (internal) */
+  --n-0:oklch(0.16 0.008 90); --n-100:oklch(0.2 0.008 90);
+  --n-200:oklch(0.24 0.008 90); --n-300:oklch(0.3 0.007 90);
+  --n-400:oklch(0.38 0.007 90); --n-600:oklch(0.55 0 .006 90);
+  --n-800:oklch(0.78 0.005 90); --n-1000:oklch(0.9 0.004 90);
+  --n-1200:oklch(0.96 0.003 90);
+  --olive-800:oklch(0.75 0.11 122); --olive-600:oklch(0.58 0.09 122); --olive-300:oklch(0.34 0.05 122);
+  --amber-800:oklch(0.82 0.12 78); --amber-300:oklch(0.38 0.06 78);
+  --red-800:oklch(0.7 0.16 14); --red-600:oklch(0.52 0.14 14); --red-300:oklch(0.36 0.08 14);
+  /* surface */
+  --bg-default:var(--n-0); --bg-raise:var(--n-100); --bg-secondary:var(--n-200);
+  --bg-tertiary:var(--n-300); --bg-hover:var(--n-200); --bg-disabled:var(--n-100);
+  --bg-accent:var(--olive-300); --bg-accent-hover:var(--olive-600);
+  --bg-destructive:var(--red-300); --bg-notice:var(--amber-300); --bg-info:var(--n-200);
+  --bg-scrim:oklch(0.1 0.005 90 / 0.7);
+  /* content */
+  --text-raise:var(--n-1200); --text-default:var(--n-1000); --text-secondary:var(--n-800);
+  --text-tertiary:var(--n-600); --text-quaternary:var(--n-400); --text-disabled:var(--n-400);
+  --text-accent:var(--olive-800); --text-notice:var(--amber-800); --text-destructive:var(--red-800);
+  --text-info:var(--n-800); --text-inverse:var(--n-0);
+  /* stroke */
+  --border-default:var(--n-300); --border-raise:var(--n-400); --border-secondary:var(--n-200);
+  --border-accent:var(--olive-600); --border-destructive:var(--red-600);
+  --border-notice:var(--amber-800); --border-info:var(--n-400);
+  /* geometry / type */
+  --radius-sm:1px; --radius-md:2px; --radius-lg:4px; --radius-xl:6px;
+  --font-sans:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ctrl-h:32px; --ctrl-h-base:40px; --hit:44px;
+  --focus-ring:2px solid var(--border-accent);
+  --shadow-menu:0 0 0 1px var(--border-default),0 8px 24px oklch(0 0 0/0.45);
+  --shadow-modal:0 0 0 1px var(--border-raise),0 16px 48px oklch(0 0 0/0.55);
+}

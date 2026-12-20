@@ -1,0 +1,8 @@
+/* World Divided type utilities. Mono for UI chrome, sans for prose. */
+.text-mono-xs{font:500 11px/1.3 var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
+.text-mono-sm{font:500 12px/1.3 var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
+.text-sans-sm{font:400 12px/1.5 var(--font-sans)}
+.text-sans-md{font:400 14px/1.5 var(--font-sans)}
+.text-sans-lg{font:400 16px/1.5 var(--font-sans)}
+.text-heading-2{font:500 18px/1.3 var(--font-sans)}
+.text-heading-1{font:500 25px/1.3 var(--font-sans)}
