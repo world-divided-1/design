@@ -1,4 +1,3 @@
-/* World Divided base reset. NO scroll lock — the app shell adds that itself. */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -11,7 +10,15 @@ body{
 *,*::before,*::after{font-family:var(--font-sans)}
 input,button,textarea,select,optgroup,option{font-family:inherit}
 svg text,svg tspan,svg textPath{font-family:var(--font-sans)}
+b,strong{font-weight:500}
 img{display:block;max-width:100%}
+a{color:var(--text-accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:where(p,li,dd,blockquote,figcaption) a{text-decoration:underline}
+
+::selection{background:var(--bg-accent);color:var(--text-accent)}
+:where(a,button,summary,[tabindex]):focus-visible{outline:var(--focus-ring);outline-offset:2px}
+
 *,*::before,*::after{scrollbar-width:thin;scrollbar-color:var(--n-300) var(--bg-default)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:var(--bg-default)}

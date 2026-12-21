@@ -12,7 +12,7 @@
 .btn.icon.sm{width:var(--ctrl-h);height:var(--ctrl-h)}
 .btn.primary{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
 .btn.secondary{background:var(--bg-raise);color:var(--text-default);border-color:var(--border-default)}
-.btn .ghost{background:transparent;color:var(--text-secondary);border-color:transparent}
+.btn.ghost{background:transparent;color:var(--text-secondary);border-color:transparent}
 .btn.danger{background:var(--bg-destructive);color:var(--text-destructive);border-color:var(--border-destructive)}
 .btn.submit{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
 .btn.warning{background:var(--bg-notice);color:var(--text-notice);border-color:var(--border-default)}
@@ -31,6 +31,7 @@
 .icon-btn.sm{width:var(--ctrl-h);height:var(--ctrl-h)}
 .icon-btn:focus-visible{outline:var(--focus-ring);outline-offset:0}
 .icon-btn[aria-pressed="true"]{background:var(--bg-accent);border-color:var(--border-accent);color:var(--text-accent)}
+.btn:hover{text-decoration:none}
 @media (hover:hover) and (pointer:fine){.icon-btn:hover:not(:disabled){background:var(--bg-hover)}}
 @media (pointer:coarse){.icon-btn::after{content:"";position:absolute;inset:-6px}}
 
