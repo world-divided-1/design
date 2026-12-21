@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>World Divided — design system</title>
+<link rel="icon" href="brand/logo.png">
+<link rel="stylesheet" href="css/index.css">
+<style>
+/* PREVIEW SCAFFOLDING ONLY — not part of the system.
+   Layout for the specimen grids; every color/type value comes from tokens. */
+.spec{padding:32px 0 64px}
+.spec section{padding:32px 0;border-bottom:1px solid var(--border-secondary)}
+.spec section:last-child{border-bottom:0}
+.spec h2{font:500 18px/1.3 var(--font-sans);margin-bottom:6px}
+.hint{font:400 12px/1.7 var(--font-sans);color:var(--text-tertiary);max-width:72ch;margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.row:last-child{margin-bottom:0}
+.cap{font:500 10px/1.5 var(--font-mono);letter-spacing:.04em;color:var(--text-quaternary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.sw{border:1px solid var(--border-secondary);border-radius:var(--radius-md);background:var(--bg-raise);padding:8px;display:flex;flex-direction:column;gap:6px}
+.sw i{display:block;height:34px;border-radius:var(--radius-sm);border:1px solid var(--border-secondary);font-style:normal}
+.sw i.txt{display:grid;place-items:center;background:var(--bg-default);font:700 15px/1 var(--font-mono)}
+.sw i.stroke{background:var(--bg-default);border-width:2px}
+.sw b{font:500 10px/1.4 var(--font-mono);color:var(--text-default);overflow-wrap:anywhere}
+.sw span{font:400 9px/1.4 var(--font-mono);color:var(--text-quaternary)}
+.type-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--border-secondary)}
+.type-row:last-child{border-bottom:0}
+.box{border-radius:var(--radius-md);background:var(--bg-raise);padding:14px}
+.spec-empty{height:150px;border:1px solid var(--border-secondary);border-radius:var(--radius-md);background:var(--bg-raise)}
+.spec-dialog{position:relative}
+.spec-dialog dialog{position:static;margin:0;width:100%;max-width:420px}
+.spec-dialog .dlg-body{padding:14px;font:400 12px/1.6 var(--font-sans);color:var(--text-secondary)}
+.radius-row i{display:inline-grid;place-items:center;width:64px;height:44px;background:var(--bg-secondary);border:1px solid var(--border-raise);font:500 9px/1 var(--font-mono);font-style:normal;color:var(--text-tertiary)}
+.shadow-box{width:180px;height:72px;background:var(--bg-raise);border-radius:var(--radius-md);display:grid;place-items:center}
+.hbar{display:flex;align-items:center;gap:10px}
+.hbar i{display:block;width:64px;background:var(--bg-accent);border:1px solid var(--border-accent);border-radius:var(--radius-sm)}
+.top{position:sticky;top:0;z-index:10;background:var(--bg-raise);border-bottom:1px solid var(--border-default)}
+.top-in{display:flex;align-items:center;gap:12px;height:var(--ctrl-h-base)}
+.top .brand{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-default)}
+.top .brand img{width:22px;height:22px;border-radius:var(--radius-lg)}
+.top nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.top nav a{font:500 10px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--text-tertiary);padding:7px 8px;border-radius:var(--radius-md);white-space:nowrap}
+.top nav a:hover{color:var(--text-default);background:var(--bg-hover);text-decoration:none}
+section[id]{scroll-margin-top:calc(var(--ctrl-h-base) + 16px)}
+.foot{padding:16px 0;border-top:1px solid var(--border-default);font:500 9px/1.7 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--text-quaternary)}
+@media (max-width:760px){.top nav{display:none}.type-row{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <span class="brand"><img src="brand/logo.png" alt="" width="22" height="22">World Divided · design</span>
+    <span class="badge accent">v0.1.0</span>
+    <nav aria-label="Sections">
+      <a href="#color">Color</a><a href="#type">Type</a><a href="#buttons">Buttons</a>
+      <a href="#badges">Badges</a><a href="#forms">Forms</a><a href="#tabs">Tabs</a>
+      <a href="#table">Table</a><a href="#manifest">Manifest</a><a href="#surfaces">Surfaces</a>
+      <a href="#geometry">Geometry</a><a href="#layout">Layout</a><a href="#brand">Brand</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap spec">
+
+  <section id="intro">
+    <h2>Living specimen</h2>
+    <p class="hint">Everything below is styled only by <span class="cap">css/index.css</span> — tokens, base, typography, layout, primitives, patterns.⁣⁯ No JavaScript on this page.⁪ Tab through it: every control shows the 2px olive focus ring.⁪⁯ Both font families are JetBrains Mono by design.</p>
+  </section>
+
+  <section id="color">
+    <h2>Color</h2>
+    <p class="hint">Semantic tokens only in components;⁢⁣ the raw scale is internal to tokens.css.⁪⁯ Warm graphite neutral,⁢⁣ olive accent,⁢⁣ amber notice,⁢⁣ red destructive.</p>
+
+    <p class="cap" style="margin-bottom:8px">surface</p>
+    <div class="grid">
+      <div class="sw"><i style="background:var(--bg-default)"></i><b>--bg-default</b><span>n-0</span></div>
+      <div class="sw"><i style="background:var(--bg-raise)"></i><b>--bg-raise</b><span>n-100</span></div>
+      <div class="sw"><i style="background:var(--bg-secondary)"></i><b>--bg-secondary</b><span>n-200</span></div>
+      <div class="sw"><i style="background:var(--bg-tertiary)"></i><b>--bg-tertiary</b><span>n-300</span></div>
+      <div class="sw"><i style="background:var(--bg-hover)"></i><b>--bg-hover</b><span>n-200</span></div>
+      <div class="sw"><i style="background:var(--bg-accent)"></i><b>--bg-accent</b><span>olive-300</span></div>
+      <div class="sw"><i style="background:var(--bg-accent-hover)"></i><b>--bg-accent-hover</b><span>olive-600</span></div>
+      <div class="sw"><i style="background:var(--bg-destructive)"></i><b>--bg-destructive</b><span>red-300</span></div>
+      <div class="sw"><i style="background:var(--bg-notice)"></i><b>--bg-notice</b><span>amber-300</span></div>
+      <div class="sw"><i style="background:var(--bg-info)"></i><b>--bg-info</b><span>n-200</span></div>
+      <div class="sw"><i style="background:var(--bg-scrim)"></i><b>--bg-scrim</b><span>scrim 70%</span></div>
+    </div>
+
+    <p class="cap" style="margin:18px 0 8px">content</p>
+    <div class="grid">
+      <div class="sw"><i class="txt" style="color:var(--text-raise)">Aa</i><b>--text-raise</b><span>n-1200</span></div>
+      <div class="sw"><i class="txt" style="color:var(--text-default)">Aa</i><b>--text-default</b><span>n-1000</span></div>
+      <div class="sw"><i class="txt" style="color:var(--text-secondary)">Aa</i><b>--text-secondary</b><span>n-800</span></div>
+      <div class="sw"><i class="txt" style="color:var(--text-tertiary)">Aa</i><b>--text-tertiary</b><span>n-600</span></div>
+      <div class="sw"><i class="txt" style="color:var(--text-quaternary)">Aa</i><b>--text-quaternary</b><span>n-400</span></div>
+      <div class="sw"><i class="txt" style="color:var(--text-accent)">Aa</i><b>--text-accent</b><span>olive-800</span></div>
+      <div class="sw"><i class="txt" style="color:var(--text-notice)">Aa</i><b>--text-notice</b><span>amber-800</span></div>
+      <div class="sw"><i class="txt" style="color:var(--text-destructive)">Aa</i><b>--text-destructive</b><span>red-800</span></div>
+      <div class="sw"><i class="txt" style="background:var(--text-raise);color:var(--text-inverse)">Aa</i><b>--text-inverse</b><span>n-0</span></div>
+    </div>
+
+    <p class="cap" style="margin:18px 0 8px">stroke</p>
+    <div class="grid">
+      <div class="sw"><i class="stroke" style="border-color:var(--border-default)"></i><b>--border-default</b><span>n-300</span></div>
+      <div class="sw"><i class="stroke" style="border-color:var(--border-raise)"></i><b>--border-raise</b><span>n-400</span></div>
+      <div class="sw"><i class="stroke" style="border-color:var(--border-secondary)"></i><b>--border-secondary</b><span>n-200</span></div>
+      <div class="sw"><i class="stroke" style="border-color:var(--border-accent)"></i><b>--border-accent</b><span>olive-600</span></div>
+      <div class="sw"><i class="stroke" style="border-color:var(--border-destructive)"></i><b>--border-destructive</b><span>red-600</span></div>
+      <div class="sw"><i class="stroke" style="border-color:var(--border-notice)"></i><b>--border-notice</b><span>amber-800</span></div>
+      <div class="sw"><i class="stroke" style="border-color:var(--border-info)"></i><b>--border-info</b><span>n-400</span></div>
+    </div>
+
+    <p class="cap" style="margin:18px 0 8px">raw scale (internal)</p>
+    <div class="row">
+      <i style="width:34px;height:22px;background:var(--n-0);border:1px solid var(--border-secondary)"></i>
+      <i style="width:34px;height:22px;background:var(--n-100)"></i>
+      <i style="width:34px;height:22px;background:var(--n-200)"></i>
+      <i style="width:34px;height:22px;background:var(--n-300)"></i>
+      <i style="width:34px;height:22px;background:var(--n-400)"></i>
+      <i style="width:34px;height:22px;background:var(--n-600)"></i>
+      <i style="width:34px;height:22px;background:var(--n-800)"></i>
+      <i style="width:34px;height:22px;background:var(--n-1000)"></i>
+      <i style="width:34px;height:22px;background:var(--n-1200)"></i>
+      <span class="cap">n-0 → n-1200</span>
+    </div>
+    <div class="row">
+      <i style="width:34px;height:22px;background:var(--olive-300)"></i>
+      <i style="width:34px;height:22px;background:var(--olive-600)"></i>
+      <i style="width:34px;height:22px;background:var(--olive-800)"></i>
+      <i style="width:34px;height:22px;background:var(--amber-300)"></i>
+      <i style="width:34px;height:22px;background:var(--amber-800)"></i>
+      <i style="width:34px;height:22px;background:var(--red-300)"></i>
+      <i style="width:34px;height:22px;background:var(--red-600)"></i>
+      <i style="width:34px;height:22px;background:var(--red-800)"></i>
+      <span class="cap">olive · amber · red</span>
+    </div>
+  </section>
+
+  <section id="type">
+    <h2>Typography</h2>
+    <p class="hint">Mono for UI chrome (labels, buttons, badges, table headers, nav); sans for prose.︇⁣ Weight 400 default,︇⁣ 500 for mono labels,︇⁣ 700 reserved for marks.</p>
+    <div class="type-row"><span class="cap">.text-heading-1</span><span class="text-heading-1">The war is over.</span></div>
+    <div class="type-row"><span class="cap">.text-heading-2</span><span class="text-heading-2">How a season runs</span></div>
+    <div class="type-row"><span class="cap">.text-sans-lg</span><span class="text-sans-lg">Every border on this map was drawn by a player.</span></div>
+    <div class="type-row"><span class="cap">.text-sans-md</span><span class="text-sans-md">Claim territory cell by cell; borders move through treaties and wars.</span></div>
+    <div class="type-row"><span class="cap">.text-sans-sm</span><span class="text-sans-sm">Staff record every claim, and the public map shows every border.</span></div>
+    <div class="type-row"><span class="cap">.text-mono-sm</span><span class="text-mono-sm">Season 02 · intake open</span></div>
+    <div class="type-row"><span class="cap">.text-mono-xs</span><span class="text-mono-xs">Final manifest · current.json</span></div>
+    <div class="type-row"><span class="cap">tabular numerals</span><span class="text-sans-md" style="font-variant-numeric:tabular-nums">46,127,800 · 22,466,950 · 16,697,000</span></div>
+  </section>
+
+  <section id="buttons">
+    <h2>Buttons</h2>
+    <p class="hint">Base 40px, sm 32px, mono 11px uppercase.︇⁣ Hover states are live — move the pointer.</p>
+    <div class="row">
+      <button class="btn primary">Primary</button>
+      <button class="btn secondary">Secondary</button>
+      <button class="btn ghost">Ghost</button>
+      <button class="btn danger">Danger</button>
+      <button class="btn submit">Submit</button>
+      <button class="btn warning">Warning</button>
+      <button class="btn default">Default</button>
+    </div>
+    <div class="row">
+      <button class="btn primary sm">Small</button>
+      <button class="btn secondary sm">Small</button>
+      <button class="btn primary" disabled>Disabled</button>
+      <button class="btn primary"><span class="btn-spinner" aria-hidden="true"></span>Loading</button>
+      <button class="btn icon secondary" aria-label="Icon button">+</button>
+      <button class="btn icon sm secondary" aria-label="Small icon button">−</button>
+      <button class="icon-btn" aria-label="Icon control">◎</button>
+      <button class="icon-btn sm" aria-pressed="true" aria-label="Pressed">◉</button>
+    </div>
+    <div class="row" style="max-width:340px">
+      <button class="btn primary block">Block — found your faction →</button>
+    </div>
+    <p class="cap">.btn.primary / .secondary / .ghost / .danger / .submit / .warning / .default · .sm · .icon · .block · .icon-btn[aria-pressed]</p>
+  </section>
+
+  <section id="badges">
+    <h2>Badges</h2>
+    <div class="row">
+      <span class="badge tint">Tint</span>
+      <span class="badge solid">Solid</span>
+      <span class="badge accent">Forming</span>
+      <span class="badge notice">Concluded</span>
+      <span class="badge destructive">Banned</span>
+      <span class="badge error">Error</span>
+      <span class="badge warning">Closed</span>
+      <span class="badge info">Info</span>
+    </div>
+    <p class="cap">.badge.tint / .solid / .accent / .notice / .destructive / .error / .warning / .info</p>
+  </section>
+
+  <section id="forms">
+    <h2>Forms</h2>
+    <div class="grid wide">
+      <div class="box stack-sm">
+        <span class="cap">.input</span>
+        <input class="input" type="text" placeholder="Faction name" aria-label="Faction name">
+      </div>
+      <div class="box stack-sm">
+        <span class="cap">.input.invalid</span>
+        <input class="input invalid" type="text" value="bad key!" aria-label="Invalid input">
+      </div>
+      <div class="box stack-sm">
+        <span class="cap">select.input + .select-indicator</span>
+        <span class="select-wrap">
+          <select class="input" aria-label="Season">
+            <option>Season 01</option>
+            <option>Season 02</option>
+          </select>
+          <span class="select-indicator" aria-hidden="true"></span>
+        </span>
+      </div>
+      <div class="box stack-sm">
+        <span class="cap">textarea.input</span>
+        <textarea class="input" rows="2" placeholder="Description" aria-label="Description" style="height:auto;padding:8px"></textarea>
+      </div>
+      <div class="box stack-sm">
+        <span class="cap">.checkbox</span>
+        <label class="checkbox"><input type="checkbox" checked> Auberland</label>
+        <label class="checkbox"><input type="checkbox"> Granite Battalion</label>
+        <label class="checkbox"><input type="checkbox" disabled> Closed faction</label>
+      </div>
+    </div>
+  </section>
+
+  <section id="tabs">
+    <h2>Tabs</h2>
+    <div class="row">
+      <div class="tabs" aria-label="Chart view">
+        <button aria-pressed="true">Ledger</button>
+        <button>Share</button>
+        <button>Mosaic <span class="badge">3</span></button>
+      </div>
+    </div>
+    <p class="cap">.tabs button[aria-pressed="true"] · count pill via .tabs .badge</p>
+  </section>
+
+  <section id="table">
+    <h2>Data table</h2>
+    <div class="table-scroll" role="region" aria-label="Example table" tabindex="0">
+      <table class="data-table">
+        <thead>
+          <tr><th scope="col">Faction</th><th scope="col">Status</th><th scope="col" class="num">Cells</th><th scope="col" class="num">Area</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Auberland</td><td><span class="badge accent">Active</span></td><td class="num">63</td><td class="num">46,127,800</td></tr>
+          <tr><td>Justia</td><td><span class="badge accent">Active</span></td><td class="num">82</td><td class="num">22,466,950</td></tr>
+          <tr><td>Granite Battalion</td><td><span class="badge notice">Concluded</span></td><td class="num">16</td><td class="num">16,697,000</td></tr>
+          <tr><td>Rhodesian Light Infantry</td><td><span class="badge destructive">Banned</span></td><td class="num">4</td><td class="num">438,300</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap" style="margin-top:8px">.table-scroll &gt; .data-table · sticky header · .num right-aligned tabular</p>
+  </section>
+
+  <section id="manifest">
+    <h2>Manifest pattern</h2>
+    <p class="hint">The key/value record box reused by the map's season manifest and the www intake rail.</p>
+    <div class="grid wide">
+      <div class="manifest">
+        <div class="manifest-head"><span>Season 02</span><code>intake</code></div>
+        <dl>
+          <div class="row"><dt>Status</dt><dd><span class="badge accent">Forming</span></dd></div>
+          <div class="row"><dt>Opens</dt><dd>15 Jan 2027</dd></div>
+          <div class="row"><dt>Entry</dt><dd>Discord ticket</dd></div>
+          <div class="row"><dt>You bring</dt><dd>name + flag</dd></div>
+        </dl>
+        <div class="manifest-cta">
+          <button class="btn primary block">Found your faction →</button>
+          <p class="manifest-note">Free. A staff member registers your faction and places your capital on the map.</p>
+        </div>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:8px">.manifest · .manifest-head · .row dt/dd · .manifest-cta · .manifest-note</p>
+  </section>
+
+  <section id="surfaces">
+    <h2>Surfaces &amp; states</h2>
+    <div class="grid wide">
+      <div class="panel">
+        <div class="toolbar"><span class="text-mono-xs">Toolbar</span><button class="btn secondary sm" style="margin-left:auto">Action</button></div>
+        <div style="padding:14px" class="text-sans-sm">.panel with a .toolbar child. Panels carry border + shadow-menu.</div>
+      </div>
+      <div class="spec-empty">
+        <div class="empty-state"><p>Nothing here yet.</p><button class="btn secondary sm">Clear filters</button></div>
+      </div>
+      <div class="box stack-sm">
+        <span class="cap">.spinner</span>
+        <div class="row"><span class="spinner" role="status" aria-label="Loading"></span><span class="spinner sm" role="status" aria-label="Loading"></span></div>
+      </div>
+      <div class="spec-dialog">
+        <span class="cap">dialog (shown statically)</span>
+        <dialog open aria-label="Example dialog">
+          <div class="dlg-body">Native <span class="cap">&lt;dialog&gt;</span> styling — border-raise, radius-lg, shadow-modal. The Svelte wrapper adds modal behaviour.</div>
+        </dialog>
+      </div>
+    </div>
+  </section>
+
+  <section id="geometry">
+    <h2>Geometry &amp; elevation</h2>
+    <div class="row radius-row">
+      <i style="border-radius:var(--radius-sm)">sm 1</i>
+      <i style="border-radius:var(--radius-md)">md 2</i>
+      <i style="border-radius:var(--radius-lg)">lg 4</i>
+      <i style="border-radius:var(--radius-xl)">xl 6</i>
+    </div>
+    <div class="row">
+      <div class="shadow-box" style="box-shadow:var(--shadow-menu)"><span class="cap">shadow-menu</span></div>
+      <div class="shadow-box" style="box-shadow:var(--shadow-modal)"><span class="cap">shadow-modal</span></div>
+    </div>
+    <div class="stack-sm" style="max-width:340px">
+      <div class="hbar"><i style="height:var(--ctrl-h)"></i><span class="cap">--ctrl-h · 32px</span></div>
+      <div class="hbar"><i style="height:var(--ctrl-h-base)"></i><span class="cap">--ctrl-h-base · 40px</span></div>
+    </div>
+  </section>
+
+  <section id="layout">
+    <h2>Layout utilities</h2>
+    <p class="hint">.wrap (this page's container, 1120px), .stack / .stack-sm (column gaps), .cluster (wrapping row). .app / .main are the full-height shell — used by the map and event app, not by pages.</p>
+    <div class="box stack">
+      <span class="cap">.stack (12px)</span>
+      <div class="cluster">
+        <span class="badge tint">.cluster</span>
+        <button class="btn secondary sm">wraps</button>
+        <button class="btn secondary sm">with</button>
+        <button class="btn secondary sm">8px gaps</button>
+        <span class="badge accent">align-items: center</span>
+      </div>
+      <div class="stack-sm">
+        <span class="cap">.stack-sm (8px)</span>
+        <span class="text-sans-sm">Tighter column rhythm for form groups.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="brand">
+    <h2>Brand &amp; fonts</h2>
+    <div class="row">
+      <div class="box" style="display:grid;place-items:center;width:96px;height:96px;background:var(--bg-default)"><img src="brand/logo.png" alt="World Divided logo" width="56" height="56" style="border-radius:var(--radius-lg)"></div>
+      <div class="box" style="display:grid;place-items:center;width:96px;height:96px"><img src="brand/logo.png" alt="" width="56" height="56" style="border-radius:var(--radius-lg)"></div>
+      <div class="stack-sm">
+        <span style="font:400 16px/1.4 var(--font-sans)">JetBrains Mono 400 — prose</span>
+        <span style="font:500 16px/1.4 var(--font-sans)">JetBrains Mono 500 — labels</span>
+        <span style="font:700 16px/1.4 var(--font-sans)">JetBrains Mono 700 — marks</span>
+        <span class="cap">self-hosted via css/fonts.css · no third-party requests</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">design v0.1.0 · styled by css/index.css · zero JavaScript · Tab to see the focus ring</div>
+</footer>
+
+</body>
+</html>
