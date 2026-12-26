@@ -66,12 +66,12 @@ section[id]{scroll-margin-top:calc(var(--ctrl-h-base) + 16px)}
 <header class="top">
   <div class="wrap top-in">
     <span class="brand"><img src="brand/logo.png" alt="" width="22" height="22">World Divided · design</span>
-    <span class="badge accent">v0.1.4</span>
+    <span class="badge accent">v0.1.5</span>
     <nav aria-label="Sections">
       <a href="#color">Color</a><a href="#type">Type</a><a href="#buttons">Buttons</a>
       <a href="#badges">Badges</a><a href="#forms">Forms</a><a href="#tabs">Tabs</a>
       <a href="#table">Table</a><a href="#manifest">Manifest</a><a href="#surfaces">Surfaces</a>
-      <a href="#geometry">Geometry</a><a href="#layout">Layout</a><a href="#brand">Brand</a><a href="#icons">Icons</a>
+      <a href="#geometry">Geometry</a><a href="#layout">Layout</a><a href="#brand">Brand</a><a href="#capital">Capital</a><a href="#icons">Icons</a>
     </nav>
   </div>
 </header>
@@ -367,6 +367,45 @@ section[id]{scroll-margin-top:calc(var(--ctrl-h-base) + 16px)}
     </div>
   </section>
 
+  <section id="capital">
+    <h2>Capital cell</h2>
+    <p class="hint">Live state only — hatch + hall mark. Faction fill is data; chrome uses semantic tokens. Left: hatch layer on a claimed cell. Right: full capital treatment (hatch → keyline → plate → hall).</p>
+    <div class="grid wide">
+      <div class="sw" style="padding:12px">
+        <svg viewBox="0 0 120 100" width="120" height="100" style="display:block;margin:0 auto">
+          <defs>
+            <clipPath id="cap-clip-h"><path d="M30,20 L90,20 L105,50 L90,80 L30,80 L15,50 Z"/></clipPath>
+            <pattern id="cap-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="var(--olive-800)" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <path d="M30,20 L90,20 L105,50 L90,80 L30,80 L15,50 Z" fill="var(--n-200)" stroke="var(--n-300)" stroke-width="0.5"/>
+          <path d="M30,20 L90,20 L105,50 L90,80 L30,80 L15,50 Z" fill="var(--olive-300)" fill-opacity="0.42" stroke="var(--olive-600)" stroke-opacity="0.55" stroke-width="1"/>
+          <rect x="15" y="20" width="90" height="60" fill="url(#cap-hatch)" opacity="0.55" clip-path="url(#cap-clip-h)"/>
+        </svg>
+        <b>hatch layer</b><span>45° faction hatch, clipped to cell</span>
+      </div>
+      <div class="sw" style="padding:12px">
+        <svg viewBox="0 0 120 100" width="120" height="100" style="display:block;margin:0 auto">
+          <defs>
+            <clipPath id="cap-clip-f"><path d="M30,20 L90,20 L105,50 L90,80 L30,80 L15,50 Z"/></clipPath>
+            <pattern id="cap-hatch2" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="var(--olive-800)" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <path d="M30,20 L90,20 L105,50 L90,80 L30,80 L15,50 Z" fill="var(--n-200)" stroke="var(--n-300)" stroke-width="0.5"/>
+          <path d="M30,20 L90,20 L105,50 L90,80 L30,80 L15,50 Z" fill="var(--olive-300)" fill-opacity="0.42" stroke="var(--olive-600)" stroke-opacity="0.55" stroke-width="1"/>
+          <rect x="15" y="20" width="90" height="60" fill="url(#cap-hatch2)" opacity="0.55" clip-path="url(#cap-clip-f)"/>
+          <path d="M30,20 L90,20 L105,50 L90,80 L30,80 L15,50 Z" fill="none" stroke="var(--text-raise)" stroke-width="3" clip-path="url(#cap-clip-f)"/>
+          <rect x="42" y="32" width="36" height="36" rx="1" fill="var(--bg-default)" stroke="var(--border-raise)" stroke-width="1"/>
+          <svg x="46" y="36" width="27" height="27"><use href="#poi-capital-hall"/></svg>
+        </svg>
+        <b>capital cell</b><span>hatch + keyline + plate + hall</span>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:10px">Paint order: faction fill → hatch → keyline (3px clipped) → plate (bg-default, radius 1) → hall mark. Chrome stays constant px across zoom.</p>
+  </section>
+
   <section id="icons">
     <h2>Map icons</h2>
     <p class="hint">POI symbols from the shared sprite — <span class="cap">fill: currentColor</span>, sized with width/height. Cutout rects use <span class="cap">var(--bg-default)</span> so they read on the map background.</p>
@@ -394,7 +433,7 @@ section[id]{scroll-margin-top:calc(var(--ctrl-h-base) + 16px)}
 </main>
 
 <footer class="foot">
-  <div class="wrap">design v0.1.4 · styled by css/index.css · zero JavaScript · Tab to see the focus ring</div>
+  <div class="wrap">design v0.1.5 · styled by css/index.css · zero JavaScript · Tab to see the focus ring</div>
 </footer>
 
 </body>
