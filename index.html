@@ -15,8 +15,8 @@
 .spec section:last-child{border-bottom:0}
 .spec h2{font:500 18px/1.3 var(--font-sans);margin-bottom:6px}
 .hint{font:400 12px/1.7 var(--font-sans);color:var(--text-tertiary);max-width:72ch;margin-bottom:18px}
-.poi{width:20px;height:20px;display:block;margin:0 auto}
-.poi,.poi use{fill:currentColor}
+.poi{width:20px;height:20px;display:block;margin:0 auto;color:var(--text-default);fill:currentColor}
+.poi use{fill:currentColor}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .row:last-child{margin-bottom:0}
 .cap{font:500 10px/1.5 var(--font-mono);letter-spacing:.04em;color:var(--text-quaternary)}
@@ -398,7 +398,7 @@ section[id]{scroll-margin-top:calc(var(--ctrl-h-base) + 16px)}
           <rect x="15" y="20" width="90" height="60" fill="url(#cap-hatch2)" opacity="0.55" clip-path="url(#cap-clip-f)"/>
           <path d="M30,20 L90,20 L105,50 L90,80 L30,80 L15,50 Z" fill="none" stroke="var(--text-raise)" stroke-width="3" clip-path="url(#cap-clip-f)"/>
           <rect x="42" y="32" width="36" height="36" rx="1" fill="var(--bg-default)" stroke="var(--border-raise)" stroke-width="1"/>
-          <svg x="46" y="36" width="27" height="27"><use href="#poi-capital-hall"/></svg>
+          <svg x="46" y="36" width="27" height="27" style="color:var(--text-raise)"><use href="#poi-capital-hall" fill="var(--text-raise)"/></svg>
         </svg>
         <b>capital cell</b><span>hatch + keyline + plate + hall</span>
       </div>
