@@ -22,7 +22,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir -p _site
-          cp -r css fonts brand index.html _site/
+          cp -r css fonts brand icons index.html _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
