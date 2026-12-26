@@ -95,3 +95,6 @@ dialog:focus{outline:none}
 .spinner{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 800ms linear infinite;color:var(--text-tertiary)}
 .spinner.sm{width:14px;height:14px}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- Poi ---- */
+.poi{display:inline-block;vertical-align:middle;fill:currentColor;flex:none}
